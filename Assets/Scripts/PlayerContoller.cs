@@ -18,6 +18,7 @@ public class PlayerContoller : MonoBehaviour
     private ConfigurableJoint hipJoint;
     private Movement_Direction movementDirection;
     [SerializeField] private int moveSpeed;
+    private Animator walkAnim;
     private RagdollPart grabDirection_R;
     private RagdollPart grabDirection_L;
     [SerializeField] private Hand leftHand;
@@ -40,18 +41,19 @@ public class PlayerContoller : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         grabDirection_L = GetComponentInChildren<RagdollPart>();
         grabDirection_R = GetComponentInChildren<RagdollPart>();
+        walkAnim = GetComponentInChildren<Animator>();
     }
     private void Update()
     {
         Move();
         RotateCamera();
-        if(leftMouse) { Grab(grabDirection_L.gameObject, leftHand); }
-        if(rightMouse) { Grab(grabDirection_R.gameObject, rightHand); }
+        //if(leftMouse) { Grab(grabDirection_L.gameObject, leftHand); }
+        //if(rightMouse) { Grab(grabDirection_R.gameObject, rightHand); }
 
     }
 
     #region Inputs
-    public void OnTopDownMove(InputAction.CallbackContext context)
+    public void OnMove(InputAction.CallbackContext context)
     {
         move = context.ReadValue<Vector2>();
     }
@@ -80,6 +82,7 @@ public class PlayerContoller : MonoBehaviour
 
         Vector3 targetPosition = new Vector3(moveDirection.x, movementDirection.transform.localPosition.y, moveDirection.z);
         movementDirection.transform.localPosition = Vector3.MoveTowards(movementDirection.transform.localPosition, targetPosition, moveSpeed * Time.deltaTime);
+
     }
 
     public void RotateCamera()
@@ -95,7 +98,6 @@ public class PlayerContoller : MonoBehaviour
 
     public void Grab(GameObject grabTarget, Hand hand)
     {
-        print(hand.joint.targetPosition);
         print(grabTarget.transform.position);
         hand.joint.targetPosition = grabTarget.transform.position ; 
     }

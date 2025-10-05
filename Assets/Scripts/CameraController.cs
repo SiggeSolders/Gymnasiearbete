@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
-    [SerializeField] private Camera cam;
+    private Camera cam;
     private  CameraHolder camHolder;
     void Start()
     {
